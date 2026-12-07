@@ -951,7 +951,7 @@ button{ font:inherit; color:inherit; } /* botones heredan la tipografía */
 // ================== DATOS DE LA BODA ==================
 const FECHA_BODA = Date.UTC(2027, 0, 30, 20, 0, 0);         // 30 ene 2027, 3:00 p. m. hora Colombia (UTC-5 = 20:00 UTC)
 const FIN_BODA = Date.UTC(2027, 0, 31, 4, 0, 0);            // 11:00 p. m. hora Colombia (fin de la fiesta)
-const LIMITE_RSVP = Date.UTC(2026, 11, 5, 4, 59, 59);       // viernes 4 dic 2026, 11:59 p. m. hora Colombia
+const LIMITE_RSVP = Date.UTC(2026, 11, 12, 4, 59, 59);      // viernes 11 dic 2026, 11:59 p. m. hora Colombia
 const SUPABASE_URL = 'https://wkalizgckbteomcjfuax.supabase.co'; // proyecto de Supabase (el mismo de la página de seguimiento)
 const SUPABASE_KEY = 'sb_publishable_aZmypCgSMmGJwQRqaCyjaQ_WdjmjkOd'; // llave pública: solo permite usar las 3 funciones de invitados
 const PLACE_ID = 'ChIJO-JeFph_QI4RgqkaGzHyoTI';            // identificador de "Hacienda La Victoria - Subachoque" en Google
@@ -1296,7 +1296,7 @@ function pintarRsvp() {                                     // dibuja la tarjeta
   if (estadoInv === 'cargando') { caja.innerHTML = '<p class="vela-texto">Cargando tu invitación…</p>'; return; } // esperando
   if (estadoInv === 'error') { caja.innerHTML = `<p class="vela-texto">${textoMensajeError()}</p><button class="boton-oliva" data-rsvp-op="reintentar">Intentar de nuevo</button>`; return; } // sin conexión
   if (estadoInv !== 'lista') {                              // sin código o código inexistente
-    caja.innerHTML = `<p class="vela-texto">Por favor confírmanos antes del <b>viernes 4 de diciembre</b>.</p>${plazo}
+    caja.innerHTML = `<p class="vela-texto">Por favor confírmanos antes del <b>viernes 11 de diciembre</b>.</p>${plazo}
       <p class="rsvp-nota">Para confirmar, usa el enlace personal que te enviamos por WhatsApp. 💌</p>`; // instrucción
     actualizarConteos(); return;                            // pinta el plazo y termina
   }
@@ -1310,7 +1310,7 @@ function pintarRsvp() {                                     // dibuja la tarjeta
       <p class="rsvp-total">${van === 0 ? 'Nos harán mucha falta 💛' : `Asisten <b>${van}</b> de ${n}`}</p>`; // total
   };
   if (INV.cerrado) {                                        // pasó la fecha límite
-    caja.innerHTML = `<p class="vela-texto">${respondio ? 'Esta es la respuesta que recibimos:' : 'Las confirmaciones cerraron el <b>4 de diciembre</b>.'}</p>
+    caja.innerHTML = `<p class="vela-texto">${respondio ? 'Esta es la respuesta que recibimos:' : 'Las confirmaciones cerraron el <b>11 de diciembre</b>.'}</p>
       ${respondio ? resumen() : '<p class="rsvp-nota">Si aún no nos confirmaste, escríbenos por WhatsApp. 💌</p>'}`; // resumen o instrucción
     return;                                                 // sin formulario
   }
@@ -1320,7 +1320,7 @@ function pintarRsvp() {                                     // dibuja la tarjeta
     return;                                                 // fin
   }
   const completo = personas.every(p => typeof rsvpEleccion[p.id] === 'boolean'); // ¿todas tienen opción?
-  caja.innerHTML = `<p class="vela-texto">${cupos} Por favor confírmanos antes del <b>viernes 4 de diciembre</b>.</p>${plazo}
+  caja.innerHTML = `<p class="vela-texto">${cupos} Por favor confírmanos antes del <b>viernes 11 de diciembre</b>.</p>${plazo}
     <div class="rsvp-lista">${personas.map(p => `
       <div class="rsvp-fila">
         <span class="rsvp-nombre">${esc(p.nombre)}</span>
